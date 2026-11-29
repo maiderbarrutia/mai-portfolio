@@ -1,12 +1,20 @@
 'use client';
 
-import { Code, Download, Palette, ShieldCheck, Bot, Layers, Clock, Zap, ArrowRight } from 'lucide-react';
+import { Code, Download, Palette, Layers, Clock, Zap, ArrowRight } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
-import { SanitizedHTML } from '@/components/SanitizedHTML';
 import styles from './Hero.module.scss';
 
+function renderTrustedStrongText(text: string) {
+  return text.split(/(<strong>.*?<\/strong>)/g).map((part, index) => {
+    if (part.startsWith('<strong>') && part.endsWith('</strong>')) {
+      return <strong key={index}>{part.slice(8, -9)}</strong>;
+    }
+    return part;
+  });
+}
+
 export default function Hero() {
-  const { t, tHtml, language } = useLanguage();
+  const { t, language } = useLanguage();
 
   return (
     <section className={styles.hero} id="about">
@@ -25,7 +33,7 @@ export default function Hero() {
             <Download size={16} /> {t('hero.downloadCV')}
           </a>
 
-          <SanitizedHTML html={tHtml('hero.description')} className={styles.hero__description} />
+          <p className={styles.hero__description}>{renderTrustedStrongText(t('hero.description'))}</p>
 
           <div className={styles.hero__ctas}>
             <a href="#projects" className={`${styles.hero__cta} ${styles['hero__cta--primary']}`}>

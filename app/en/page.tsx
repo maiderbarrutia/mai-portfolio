@@ -4,7 +4,7 @@ import Hero from '@/components/Hero/Hero'
 import Projects from '@/components/Projects/Projects'
 import TechStack from '@/components/TechStack/TechStack'
 import Experience from '@/components/Experience/Experience'
-import Contact from '@/components/Contact/Contact'
+import LazyContact from '@/components/Contact/LazyContact'
 import Footer from '@/components/Footer/Footer'
 import { SITE_URL } from '@/lib/constants'
 
@@ -52,7 +52,7 @@ export default function Home() {
         <Projects />
         <TechStack />
         <Experience />
-        <Contact />
+        <LazyContact />
       </main>
       <Footer />
     </>

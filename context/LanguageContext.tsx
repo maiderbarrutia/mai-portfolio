@@ -2,17 +2,14 @@
 
 import { createContext, useContext, useState, useEffect, useCallback, useRef, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
-import { sanitizeHtml } from '@/lib/sanitize';
 import { translations, type Language } from '@/lib/translations';
 
 type TranslationFunction = (key: string) => string;
-type TranslationHtmlFunction = (key: string) => string;
 
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
   t: TranslationFunction;
-  tHtml: TranslationHtmlFunction;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -71,13 +68,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     return flatRef.current.get(language)?.get(key) ?? key;
   }, [language]);
 
-  const tHtml: TranslationHtmlFunction = useCallback((key: string) => {
-    const raw = flatRef.current.get(language)?.get(key) ?? key;
-    return sanitizeHtml(raw);
-  }, [language]);
-
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, t, tHtml }}>
+    <LanguageContext.Provider value={{ language, setLanguage, t }}>
       {children}
     </LanguageContext.Provider>
   );
