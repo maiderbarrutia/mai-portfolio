@@ -80,6 +80,20 @@ export default function Contact() {
         <div className={`${styles.contact__content} ${isVisible ? styles['contact__content--visible'] : ''}`}>
           <div className={styles.contact__info}>
             <h3 className={styles['contact__info-title']}>{t('contact.letsConnect')}</h3>
+
+            <div className={styles.contact__availability}>
+              <p className={styles['contact__availability-status']}>
+                <span className={styles['contact__availability-dot']} aria-hidden="true" />
+                {t('contact.availabilityStatus')}
+              </p>
+              <p className={styles['contact__availability-text']}>{t('contact.availabilityText')}</p>
+              <p className={styles['contact__availability-text']}>{t('contact.availabilityText2')}</p>
+              <ul className={styles['contact__availability-chips']}>
+                <li>{t('contact.availabilityRemote')}</li>
+                <li>{t('contact.availabilityHybrid')}</li>
+              </ul>
+            </div>
+
             <p className={styles['contact__info-text']}>{t('contact.description')}</p>
 
             <div className={styles.contact__links}>
