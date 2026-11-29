@@ -176,6 +176,13 @@ export default function ProjectPage({ params }: { params: Promise<{ id: string }
           )}
 
           <div className={styles['project-detail__sections']}>
+            {project.myRole && hasContent(project.myRole[language]) && (
+              <section className={styles['project-detail__section']}>
+                <h2 className={styles['project-detail__section-title']}>{t('projects.myRole')}</h2>
+                <p className={styles['project-detail__section-text']} dangerouslySetInnerHTML={htmlContent(project.myRole[language])} />
+              </section>
+            )}
+
             {hasContent(project.challenge[language]) && (
               <section className={styles['project-detail__section']}>
                 <h2 className={styles['project-detail__section-title']}>{t('projects.challenge')}</h2>
@@ -219,13 +226,6 @@ export default function ProjectPage({ params }: { params: Promise<{ id: string }
                     <p key={i} dangerouslySetInnerHTML={htmlContent(line)} />
                   ))}
                 </div>
-              </section>
-            )}
-
-            {project.myRole && hasContent(project.myRole[language]) && (
-              <section className={styles['project-detail__section']}>
-                <h2 className={styles['project-detail__section-title']}>{t('projects.myRole')}</h2>
-                <p className={styles['project-detail__section-text']} dangerouslySetInnerHTML={htmlContent(project.myRole[language])} />
               </section>
             )}
 

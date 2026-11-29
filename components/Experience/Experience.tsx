@@ -24,12 +24,20 @@ const experiences = [
     company: { es: 'Desarrollos Online', en: 'Desarrollos Online' },
     location: { es: 'Madrid', en: 'Madrid' },
     period: { es: '2025 - Actualidad', en: '2025 - Present' },
+    summary: {
+      es: 'Responsable del desarrollo frontend de aplicaciones web corporativas del sector retail y social, con foco en la maquetación avanzada, la accesibilidad y la entrega autónoma de plataformas de alto tráfico, incorporando herramientas de **IA** al flujo de trabajo diario.',
+      en: 'Responsible for frontend development of corporate web applications in the retail and social sectors, focused on advanced layout, accessibility, and the independent delivery of high-traffic platforms, integrating **AI** tools into the daily workflow.',
+    },
     achievements: {
       es: [
-        'Responsable del desarrollo frontend de aplicaciones web corporativas, liderando la adopción de herramientas de **IA** para optimizar tiempos de desarrollo, la refactorización de código crítico y la maquetación avanzada de plataformas de alta concurrencia.',
+        'Lideré el desarrollo de una plataforma energética con más de **100.000 usuarios**, asegurando la consistencia visual y optimizando su rendimiento con ayuda de **IA (LLMs)**.',
+        'Desarrollé y mantuve webs corporativas con **HTML, Sass, JavaScript y PHP**, con foco en **accesibilidad (WCAG)** y componentes reutilizables, reduciendo los tiempos de entrega un **20%**.',
+        'Refactoricé estilos con **Sass** y metodología **BEM**, facilitando su mantenimiento y reduciendo los tiempos de maquetación un **15%**.',
       ],
       en: [
-        'Responsible for frontend development of corporate web applications, leading the adoption of **AI** tools to optimize development times, critical code refactoring, and advanced layout of high-concurrency platforms.',
+        'Led the development of an energy platform with over **100,000 users**, ensuring visual consistency and optimizing its performance with the help of **AI (LLMs)**.',
+        'Built and maintained corporate websites with **HTML, Sass, JavaScript and PHP**, focused on **accessibility (WCAG)** and reusable components, reducing delivery times by **20%**.',
+        'Refactored styles with **Sass** and **BEM** methodology, easing maintenance and reducing layout times by **15%**.',
       ],
     },
     technologies: ['Sass', 'JavaScript', 'Wordpress', 'Figma', 'Copilot', 'Claude', 'Php', 'MySql'],
@@ -39,30 +47,44 @@ const experiences = [
     company: { es: 'Freelance', en: 'Freelance' },
     location: { es: 'Online', en: 'Remote' },
     period: { es: '2023 - 2025', en: '2023 - 2025' },
+    summary: {
+      es: 'Desarrollo de proyectos web a medida para clientes independientes, cubriendo de forma integral el ciclo completo del producto: **diseño UI/UX**, implementación **frontend** y complemento **backend** con diseño de **bases de datos** y creación de **APIs** robustas.',
+      en: 'Custom web projects for independent clients, covering the full product cycle end to end: **UI/UX design**, **frontend** implementation, and **backend** support with **database** design and robust **APIs**.',
+    },
     achievements: {
       es: [
-        'Desarrollo de interfaces web a medida para clientes independientes, desde el diseño **UI/UX** hasta la implementación de soluciones **frontend** optimizadas para dispositivos móviles. Complementariamente, participación en el desarrollo **backend** mediante el diseño de **bases de datos** y la creación de **APIs** robustas, cubriendo de forma integral las distintas fases de los proyectos.',
+        'Desarrollé el frontend de más de **5 e-commerce** y sitios corporativos de servicios y retail, encargándome de la estructura semántica y la lógica visual con **React, Vite y WordPress**, asegurando la correcta integración de los componentes de interfaz.',
+        'Diseñé sistemas de interfaz complejos en **Figma** y los trasladé a código mediante maquetación avanzada con **Sass o Tailwind CSS**, aplicando un enfoque **mobile-first** (Flexbox/Grid) y garantizando la fidelidad al diseño.',
       ],
       en: [
-        'Development of custom web interfaces for independent clients, from **UI/UX** design to the implementation of **frontend** solutions optimized for mobile devices. Additionally, contributed to **backend** development through **database** design and the creation of robust **APIs**, covering the different stages of the projects end to end.',
+        'Developed the frontend of more than **5 e-commerce** and corporate sites in services and retail, owning the semantic structure and visual logic with **React, Vite and WordPress**, and ensuring correct integration of the interface components.',
+        'Designed complex interface systems in **Figma** and translated them into code through advanced layout with **Sass or Tailwind CSS**, applying a **mobile-first** approach (Flexbox/Grid) and ensuring design fidelity.',
       ],
     },
-    technologies: ['React', 'Figma', 'Sass', 'MySql', 'Nodejs', 'Express', 'Copilot', 'ChatGPT'],
+    technologies: ['React', 'JavaScript', 'TypeScript', 'Vite', 'Figma', 'Sass', 'Tailwind', 'MySql', 'Nodejs', 'Express', 'Copilot', 'ChatGPT'],
   },
   {
     role: { es: 'UI developer', en: 'UI developer' },
     company: { es: 'Corus Consulting', en: 'Corus Consulting' },
     location: { es: 'Madrid', en: 'Madrid' },
     period: { es: '2017 - 2023', en: '2017 - 2023' },
+    summary: {
+      es: 'Especialista en desarrollo de interfaces de usuario para grandes cuentas (**salud, banca, seguros y media**), enfocada en la optimización del rendimiento web (**WPO**), la resolución de incidentes críticos de seguridad y la estructuración de flujos de trabajo escalables bajo metodologías ágiles.',
+      en: 'Specialist in user interface development for major accounts (**health, banking, insurance, and media**), focused on web performance optimization (**WPO**), resolution of critical security incidents, and structuring scalable workflows under agile methodologies.',
+    },
     achievements: {
       es: [
-        'Especialista en desarrollo de interfaces de usuario para grandes cuentas (**Salud, banca, seguros y media**), enfocada en la optimización extrema del rendimiento web (**WPO**), la resolución de incidentes críticos de seguridad y la estructuración de flujos de trabajo escalables bajo metodologías ágiles.',
+        'Implementé estrategias avanzadas de **WPO** (caché, WebP, lazy loading) en grandes ecosistemas **WordPress (PHP/JS)**, elevando el PageSpeed de **60 a 90** y acelerando la carga un **30%**.',
+        'Desarrollé interfaces responsive y **pixel-perfect** accesibles (**WCAG**), asegurando los estándares corporativos y el uso de **sistemas de diseño**.',
+        'Sistematicé el flujo de trabajo con estilos reutilizables en **Sass** bajo **Scrum/Kanban**, reduciendo los tiempos de entrega un **20%**.',
       ],
       en: [
-        'Specialist in user interface development for major accounts (**Health, banking, insurance, and media**), focused on extreme web performance optimization (**WPO**), resolution of critical security incidents, and structuring scalable workflows under agile methodologies.',
+        'Implemented advanced **WPO** strategies (caching, WebP, lazy loading) across large **WordPress (PHP/JS)** ecosystems, raising PageSpeed from **60 to 90** and speeding up load times by **30%**.',
+        'Built responsive, **pixel-perfect**, accessible (**WCAG**) interfaces, upholding corporate standards and **design systems**.',
+        'Systematized the workflow with reusable **Sass** styles under **Scrum/Kanban**, reducing delivery times by **20%**.',
       ],
     },
-    technologies: ['Wordpress', 'Sass', 'JQuery', 'Scrum', 'Kanban'],
+    technologies: ['Wordpress', 'Php', 'Sass', 'JQuery', 'Scrum', 'Kanban'],
   },
 ]
 
@@ -189,6 +211,7 @@ export default function Experience() {
                     </div>
                     <h3 className={styles['experience__role']}>{exp.role[lang]}</h3>
                     <h4 className={styles['experience__company']}>{exp.company[lang]}</h4>
+                    <p className={styles['experience__summary']}>{parseBold(exp.summary[lang])}</p>
                     <ul className={styles['experience__achievements']}>
                       {exp.achievements[lang].map((a, i) => (
                         <li key={i} className={styles['experience__achievement']}>{parseBold(a)}</li>
