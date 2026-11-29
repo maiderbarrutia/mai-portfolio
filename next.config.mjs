@@ -2,7 +2,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const umamiScriptUrl = process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL || 'https://analytics.eu.umami.is/script.js';
+const umamiScriptUrl = process.env.UMAMI_SCRIPT_URL || 'https://analytics.eu.umami.is/script.js';
 const umamiOrigin = (() => {
   try { return new URL(umamiScriptUrl).origin; } catch { return 'https://analytics.eu.umami.is'; }
 })();

@@ -144,10 +144,10 @@ export default function RootLayout({
            </LanguageProvider>
          </ClientProviders>
          <Analytics />
-         {process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID && process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL && (
+         {process.env.UMAMI_WEBSITE_ID && process.env.UMAMI_SCRIPT_URL && (
            <UmamiAnalytics
-             websiteId={process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID}
-             scriptUrl={process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL}
+             websiteId={process.env.UMAMI_WEBSITE_ID}
+             scriptUrl={process.env.UMAMI_SCRIPT_URL}
            />
          )}
        </body>
