@@ -13,7 +13,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  `connect-src 'self' https://api.web3forms.com ${umamiOrigin}`,
+  `connect-src 'self' https://api.web3forms.com ${umamiOrigin} https://gateway.umami.is`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
