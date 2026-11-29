@@ -154,20 +154,6 @@ export default function Contact() {
                     <span id="email-error" className={styles.contact__error}>{errors.email.message}</span>
                   )}
                 </div>
-                <div className={styles.contact__consent}>
-                  <label className={styles['contact__consent-label']}>
-                    <input type="checkbox" {...register('privacyConsent')} aria-invalid={errors.privacyConsent ? 'true' : 'false'} aria-describedby={errors.privacyConsent ? 'privacy-consent-error' : undefined} />
-                    <span>
-                      {t('contact.privacyConsent')}{' '}
-                      <a href={language === 'en' ? '/en/legal' : '/legal'} target="_blank" rel="noopener noreferrer">
-                        {t('contact.privacyLinkLabel')}
-                      </a>
-                    </span>
-                  </label>
-                  {errors.privacyConsent && (
-                    <span id="privacy-consent-error" className={styles.contact__error}>{t('contact.privacyError')}</span>
-                  )}
-                </div>
                 <div className={styles.contact__field}>
                   <label htmlFor="message">{t('contact.message')}</label>
                   <textarea
@@ -180,6 +166,20 @@ export default function Contact() {
                   />
                   {errors.message && (
                     <span id="message-error" className={styles.contact__error}>{errors.message.message}</span>
+                  )}
+                </div>
+                <div className={styles.contact__consent}>
+                  <label className={styles['contact__consent-label']}>
+                    <input type="checkbox" {...register('privacyConsent')} aria-invalid={errors.privacyConsent ? 'true' : 'false'} aria-describedby={errors.privacyConsent ? 'privacy-consent-error' : undefined} />
+                    <span>
+                      {t('contact.privacyConsent')}{' '}
+                      <a href={language === 'en' ? '/en/legal' : '/legal'} target="_blank" rel="noopener noreferrer">
+                        {t('contact.privacyLinkLabel')}
+                      </a>
+                    </span>
+                  </label>
+                  {errors.privacyConsent && (
+                    <span id="privacy-consent-error" className={styles.contact__error}>{t('contact.privacyError')}</span>
                   )}
                 </div>
                 {apiError && <p className={styles.contact__error} role="alert">{apiError}</p>}
