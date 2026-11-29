@@ -119,13 +119,13 @@ export default function ProjectPage({ params }: { params: Promise<{ id: string }
 
             <div className={styles['project-detail__actions']}>
               {project.demoUrl && (
-                <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className={`${styles['project-detail__btn']} ${styles['project-detail__btn--primary']}`}>
+                <a href={project.demoUrl} data-umami-event="project-demo" data-umami-event-project={project.id} target="_blank" rel="noopener noreferrer" className={`${styles['project-detail__btn']} ${styles['project-detail__btn--primary']}`}>
                   {t('projects.demo')}
                   <ExternalLink size={16} />
                 </a>
               )}
               {project.repoUrl && (
-                <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className={`${styles['project-detail__btn']} ${styles['project-detail__btn--secondary']}`}>
+                <a href={project.repoUrl} data-umami-event="project-repository" data-umami-event-project={project.id} target="_blank" rel="noopener noreferrer" className={`${styles['project-detail__btn']} ${styles['project-detail__btn--secondary']}`}>
                   <Github size={16} />
                   {t('projects.repository')}
                 </a>
@@ -135,7 +135,7 @@ export default function ProjectPage({ params }: { params: Promise<{ id: string }
 
           {project.media.length > 0 && (
             <section className={styles['project-detail__gallery']}>
-              <button className={styles['project-detail__gallery-main']} onClick={() => setLightboxIndex(selectedMedia)} aria-label={project.media[selectedMedia].alt[language]}>
+              <button className={styles['project-detail__gallery-main']} data-umami-event="project-gallery-open" data-umami-event-project={project.id} onClick={() => setLightboxIndex(selectedMedia)} aria-label={project.media[selectedMedia].alt[language]}>
                 {project.media[selectedMedia].type === 'video' ? (
                   <video
                     src={project.media[selectedMedia].src}
@@ -161,6 +161,8 @@ export default function ProjectPage({ params }: { params: Promise<{ id: string }
                       key={item.src}
                       className={`${styles['project-detail__thumb']} ${index === selectedMedia ? styles['project-detail__thumb--active'] : ''}`}
                       onClick={() => setSelectedMedia(index)}
+                      data-umami-event="project-gallery-thumbnail"
+                      data-umami-event-project={project.id}
                       aria-label={item.alt[language]}
                     >
                       <Image src={item.src} alt={item.alt[language]} fill sizes="80px" />
@@ -257,16 +259,16 @@ export default function ProjectPage({ params }: { params: Promise<{ id: string }
 
       {lightboxIndex !== null && (
         <div className={styles.lightbox} onClick={() => setLightboxIndex(null)} role="dialog" aria-label={project.media[lightboxIndex].alt[language]} aria-modal="true" ref={lightboxRef}>
-          <button className={styles.lightbox__close} onClick={() => setLightboxIndex(null)} aria-label="Close">
+          <button className={styles.lightbox__close} data-umami-event="project-gallery-close" onClick={() => setLightboxIndex(null)} aria-label="Close">
             <X size={28} />
           </button>
 
           {project.media.length > 1 && (
             <>
-              <button className={`${styles.lightbox__nav} ${styles['lightbox__nav--prev']}`} onClick={(e) => { e.stopPropagation(); goPrev(); }} aria-label="Previous">
+              <button className={`${styles.lightbox__nav} ${styles['lightbox__nav--prev']}`} data-umami-event="project-gallery-previous" onClick={(e) => { e.stopPropagation(); goPrev(); }} aria-label="Previous">
                 <ChevronLeft size={32} />
               </button>
-              <button className={`${styles.lightbox__nav} ${styles['lightbox__nav--next']}`} onClick={(e) => { e.stopPropagation(); goNext(); }} aria-label="Next">
+              <button className={`${styles.lightbox__nav} ${styles['lightbox__nav--next']}`} data-umami-event="project-gallery-next" onClick={(e) => { e.stopPropagation(); goNext(); }} aria-label="Next">
                 <ChevronRight size={32} />
               </button>
             </>

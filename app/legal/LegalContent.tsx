@@ -39,7 +39,7 @@ export default function LegalPage() {
 
           <div className={styles.page__content}>
             {content.sections.map((section) => (
-              <section key={section.title} className={styles.section}>
+              <section id={section.title.startsWith('4.') ? 'cookies' : undefined} key={section.title} className={styles.section}>
                 <h2 className={styles.section__title}>{section.title}</h2>
                 <div className={styles.section__body}>
                   {section.content.split('\n\n').map((paragraph, i) => (

@@ -81,7 +81,7 @@ export default function Header() {
           <ul className={styles['header__nav-list']}>
             {navItems.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className={styles['header__nav-link']}>
+                <Link href={item.href} data-umami-event="navigation-click" data-umami-event-location="header-desktop" data-umami-event-target={item.label} className={styles['header__nav-link']}>
                   {item.label}
                 </Link>
               </li>
@@ -95,6 +95,7 @@ export default function Header() {
             onClick={handleLanguageChange}
             aria-label={t('language.toggle')}
             title={t('language.toggle')}
+            data-umami-event="language-toggle"
           >
             <span className={`${styles['header__lang-opt']} ${language === 'es' ? styles['header__lang-opt--active'] : ''}`}>ES</span>
             <span className={styles['header__lang-sep']}>/</span>
@@ -106,6 +107,7 @@ export default function Header() {
             onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
             aria-label={t('theme.toggle')}
             title={theme === 'light' ? t('theme.dark') : t('theme.light')}
+            data-umami-event="theme-toggle"
           >
             {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
           </button>
@@ -115,6 +117,7 @@ export default function Header() {
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isMobileMenuOpen}
+            data-umami-event="mobile-menu-toggle"
           >
             <span className={`${styles.header__hamburger} ${isMobileMenuOpen ? styles['header__hamburger--active'] : ''}`}>
               <span></span>
@@ -137,6 +140,9 @@ export default function Header() {
               <Link
                 href={item.href}
                 className={styles['header__mobile-nav-link']}
+                data-umami-event="navigation-click"
+                data-umami-event-location="header-mobile"
+                data-umami-event-target={item.label}
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 {item.label}

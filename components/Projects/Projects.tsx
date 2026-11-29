@@ -36,7 +36,7 @@ export default function Projects() {
         </div>
 
         <div className={styles['projects__actions']}>
-          <Link href={projectsHref} className={styles['projects__view-all']}>
+          <Link href={projectsHref} data-umami-event="projects-view-all" className={styles['projects__view-all']}>
             {t('projects.viewAll')}
             <ArrowRight size={18} />
           </Link>

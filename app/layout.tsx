@@ -4,6 +4,7 @@ import ClientProviders from '@/components/ClientProviders'
 import { LanguageProvider } from '@/context/LanguageContext'
 import SkipLink from '@/components/SkipLink/SkipLink'
 import { SITE_URL } from '@/lib/constants'
+import UmamiAnalytics from '@/components/UmamiAnalytics/UmamiAnalytics'
 import '@/styles/globals.scss'
 
 export const metadata: Metadata = {
@@ -143,6 +144,12 @@ export default function RootLayout({
            </LanguageProvider>
          </ClientProviders>
          <Analytics />
+         {process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID && process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL && (
+           <UmamiAnalytics
+             websiteId={process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID}
+             scriptUrl={process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL}
+           />
+         )}
        </body>
     </html>
   )

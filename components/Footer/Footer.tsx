@@ -21,18 +21,18 @@ export default function Footer() {
           </div>
 
           <nav className={styles.footer__nav} aria-label="Footer navigation">
-            <Link href={`${prefix}/#about`} className={styles['footer__nav-link']}>{t('nav.about')}</Link>
-            <Link href={`${prefix}/#projects`} className={styles['footer__nav-link']}>{t('nav.projects')}</Link>
-            <Link href={`${prefix}/#tech`} className={styles['footer__nav-link']}>{t('nav.tech')}</Link>
-            <Link href={`${prefix}/#experience`} className={styles['footer__nav-link']}>{t('nav.experience')}</Link>
-            <Link href={`${prefix}/#contact`} className={styles['footer__nav-link']}>{t('nav.contact')}</Link>
+            <Link href={`${prefix}/#about`} data-umami-event="navigation-click" data-umami-event-location="footer" data-umami-event-target="about" className={styles['footer__nav-link']}>{t('nav.about')}</Link>
+            <Link href={`${prefix}/#projects`} data-umami-event="navigation-click" data-umami-event-location="footer" data-umami-event-target="projects" className={styles['footer__nav-link']}>{t('nav.projects')}</Link>
+            <Link href={`${prefix}/#tech`} data-umami-event="navigation-click" data-umami-event-location="footer" data-umami-event-target="tech" className={styles['footer__nav-link']}>{t('nav.tech')}</Link>
+            <Link href={`${prefix}/#experience`} data-umami-event="navigation-click" data-umami-event-location="footer" data-umami-event-target="experience" className={styles['footer__nav-link']}>{t('nav.experience')}</Link>
+            <Link href={`${prefix}/#contact`} data-umami-event="navigation-click" data-umami-event-location="footer" data-umami-event-target="contact" className={styles['footer__nav-link']}>{t('nav.contact')}</Link>
           </nav>
 
           <div className={styles.footer__social}>
-            <a href="https://github.com/maiderbarrutia" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <a href="https://github.com/maiderbarrutia" data-umami-event="social-click" data-umami-event-network="github" data-umami-event-location="footer" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
               <Github size={20} aria-hidden="true" />
             </a>
-            <a href="https://linkedin.com/in/maiderbarrutiaunzueta" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <a href="https://linkedin.com/in/maiderbarrutiaunzueta" data-umami-event="social-click" data-umami-event-network="linkedin" data-umami-event-location="footer" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
               <Linkedin size={20} aria-hidden="true" />
             </a>
           </div>
@@ -40,7 +40,7 @@ export default function Footer() {
 
         <div className={styles.footer__bottom}>
           <p>&copy; {currentYear} Maider Barrutia. {t('footer.rights')}</p>
-          <Link href={language === 'en' ? '/en/legal' : '/legal'} className={styles['footer__legal-link']}>{t('footer.legal')}</Link>
+          <Link href={language === 'en' ? '/en/legal' : '/legal'} data-umami-event="legal-page-view" data-umami-event-location="footer" className={styles['footer__legal-link']}>{t('footer.legal')}</Link>
         </div>
       </div>
     </footer>

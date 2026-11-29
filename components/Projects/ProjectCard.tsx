@@ -19,7 +19,7 @@ export default function ProjectCard({ project, priority }: ProjectCardProps) {
   const href = `${language === 'es' ? '/proyectos' : '/en/projects'}/${project.slug[language]}`;
 
   return (
-    <Link href={href} className={styles['project-card']} aria-label={project.title[language]}>
+    <Link href={href} data-umami-event="project-view" data-umami-event-project={project.id} data-umami-event-location="home-featured" className={styles['project-card']} aria-label={project.title[language]}>
       <article className={styles['project-card__inner']}>
         <div className={styles['project-card__image-wrapper']}>
           {imgError ? (

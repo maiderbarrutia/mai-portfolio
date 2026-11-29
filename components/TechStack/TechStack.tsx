@@ -38,6 +38,8 @@ export default function TechStack() {
               aria-selected={activeTab === cat}
               className={`${styles.tabs__btn} ${activeTab === cat ? styles['tabs__btn--active'] : ''}`}
               onClick={() => setActiveTab(cat)}
+              data-umami-event="technology-category"
+              data-umami-event-category={cat}
             >
               {tabLabel(cat)}
             </button>

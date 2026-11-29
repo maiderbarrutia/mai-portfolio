@@ -155,7 +155,7 @@ export default function Experience() {
           <span className={styles['experience__section-tag']}>{t('experience.tag')}</span>
           <h2 className={styles['experience__title']}>{t('experience.title')}</h2>
           <p className={styles['experience__subtitle']}>{t('experience.subtitle')}</p>
-          <a href={`/api/cv?lang=${language}`} target="_blank" rel="noopener noreferrer" className={styles['experience__cv-btn']}>
+          <a href={`/api/cv?lang=${language}`} data-umami-event="cv-download" data-umami-event-location="experience" target="_blank" rel="noopener noreferrer" className={styles['experience__cv-btn']}>
             <Download size={16} />
             {t('experience.downloadCV')}
           </a>
@@ -169,6 +169,7 @@ export default function Experience() {
             aria-selected={activeTab === 'experience'}
             className={`${styles.tabs__btn} ${activeTab === 'experience' ? styles['tabs__btn--active'] : ''}`}
             onClick={() => setActiveTab('experience')}
+            data-umami-event="experience-tab"
           >
             {t('experience.experienceTab')}
           </button>
@@ -179,6 +180,7 @@ export default function Experience() {
             aria-selected={activeTab === 'education'}
             className={`${styles.tabs__btn} ${activeTab === 'education' ? styles['tabs__btn--active'] : ''}`}
             onClick={() => setActiveTab('education')}
+            data-umami-event="education-tab"
           >
             {t('experience.educationTab')}
           </button>

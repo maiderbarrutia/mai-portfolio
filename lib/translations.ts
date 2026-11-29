@@ -119,6 +119,9 @@ export const translations = {
       errorMessage: 'El mensaje debe tener al menos 10 caracteres',
       alternativeContact: '¿Prefieres otro medio? Escríbeme a',
       emailCopied: '¡Email copiado!',
+      privacyConsent: 'He leído y acepto la',
+      privacyLinkLabel: 'Política de privacidad',
+      privacyError: 'Debes aceptar la política de privacidad para enviar el mensaje.',
     },
     
     // Footer
@@ -267,6 +270,9 @@ export const translations = {
       errorMessage: 'Message must be at least 10 characters',
       alternativeContact: 'Prefer another way? Email me at',
       emailCopied: 'Email copied!',
+      privacyConsent: 'I have read and accept the',
+      privacyLinkLabel: 'Privacy Policy',
+      privacyError: 'You must accept the privacy policy before sending the message.',
     },
     
     // Footer

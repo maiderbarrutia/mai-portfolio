@@ -60,6 +60,8 @@ export function ProyectosClient({ categories }: Props) {
                 aria-selected={activeTab === cat.key}
                 className={`${styles.tabs__btn} ${activeTab === cat.key ? styles['tabs__btn--active'] : ''}`}
                 onClick={() => setActiveTab(cat.key)}
+                data-umami-event="project-category"
+                data-umami-event-category={cat.key}
               >
                 {cat.label[language]}
               </button>
@@ -75,6 +77,8 @@ export function ProyectosClient({ categories }: Props) {
                     href={`${language === 'es' ? '/proyectos' : '/en/projects'}/${project.slug[language]}`}
                     className={styles.card}
                     aria-label={project.title[language]}
+                    data-umami-event="project-view"
+                    data-umami-event-project={project.id}
                   >
                     <div className={styles.card__image}>
                       <div className={styles['card__image-wrapper']}>

@@ -13,11 +13,12 @@ const contactSchema = z.object({
   name: z.string().min(2, 'Name is required'),
   email: z.string().email('Invalid email'),
   message: z.string().min(10, 'Message is required'),
+  privacyConsent: z.boolean().refine((value) => value, 'Privacy consent is required'),
 });
 type ContactFormData = z.infer<typeof contactSchema>;
 
 export default function Contact() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [copied, setCopied] = useState(false);
   const [apiError, setApiError] = useState<string | null>(null);
   const emailFull = 'info@maiderbarrutia.com';
@@ -40,11 +41,12 @@ export default function Contact() {
 
   const onSubmit = async (data: ContactFormData) => {
     setApiError(null);
+    const { privacyConsent: _privacyConsent, ...contactData } = data;
     try {
       const keyRes = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...contactData, privacyConsent: data.privacyConsent }),
       });
       if (!keyRes.ok) {
         const errData = await keyRes.json().catch(() => ({}));
@@ -55,7 +57,7 @@ export default function Contact() {
       const wfRes = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ access_key: accessKey, ...data }),
+        body: JSON.stringify({ access_key: accessKey, ...contactData }),
       });
       const wfData = await wfRes.json();
       if (!wfRes.ok || !wfData.success) {
@@ -97,7 +99,7 @@ export default function Contact() {
             <p className={styles['contact__info-text']}>{t('contact.description')}</p>
 
             <div className={styles.contact__links}>
-              <button onClick={handleCopyEmail} className={styles.contact__link} aria-label="Copy email">
+              <button onClick={handleCopyEmail} data-umami-event="copy-email" className={styles.contact__link} aria-label="Copy email">
                 <Mail size={20} />
                 {copied ? (
                   <><CheckCircle2 size={16} /> {t('contact.emailCopied')}</>
@@ -105,11 +107,11 @@ export default function Contact() {
                   'Email'
                 )}
               </button>
-              <a href="https://linkedin.com/in/maiderbarrutiaunzueta" target="_blank" rel="noopener noreferrer" className={styles.contact__link} aria-label="LinkedIn">
+              <a href="https://linkedin.com/in/maiderbarrutiaunzueta" data-umami-event="social-click" data-umami-event-network="linkedin" data-umami-event-location="contact" target="_blank" rel="noopener noreferrer" className={styles.contact__link} aria-label="LinkedIn">
                 <Linkedin size={20} />
                 LinkedIn
               </a>
-              <a href="https://github.com/maiderbarrutia" target="_blank" rel="noopener noreferrer" className={styles.contact__link} aria-label="GitHub">
+              <a href="https://github.com/maiderbarrutia" data-umami-event="social-click" data-umami-event-network="github" data-umami-event-location="contact" target="_blank" rel="noopener noreferrer" className={styles.contact__link} aria-label="GitHub">
                 <Github size={20} />
                 GitHub
               </a>
@@ -152,6 +154,20 @@ export default function Contact() {
                     <span id="email-error" className={styles.contact__error}>{errors.email.message}</span>
                   )}
                 </div>
+                <div className={styles.contact__consent}>
+                  <label className={styles['contact__consent-label']}>
+                    <input type="checkbox" {...register('privacyConsent')} aria-invalid={errors.privacyConsent ? 'true' : 'false'} aria-describedby={errors.privacyConsent ? 'privacy-consent-error' : undefined} />
+                    <span>
+                      {t('contact.privacyConsent')}{' '}
+                      <a href={language === 'en' ? '/en/legal' : '/legal'} target="_blank" rel="noopener noreferrer">
+                        {t('contact.privacyLinkLabel')}
+                      </a>
+                    </span>
+                  </label>
+                  {errors.privacyConsent && (
+                    <span id="privacy-consent-error" className={styles.contact__error}>{t('contact.privacyError')}</span>
+                  )}
+                </div>
                 <div className={styles.contact__field}>
                   <label htmlFor="message">{t('contact.message')}</label>
                   <textarea
@@ -167,7 +183,7 @@ export default function Contact() {
                   )}
                 </div>
                 {apiError && <p className={styles.contact__error} role="alert">{apiError}</p>}
-                <button type="submit" className={styles.contact__submit} disabled={isSubmitting}>
+                <button type="submit" data-umami-event="contact-submit" className={styles.contact__submit} disabled={isSubmitting}>
                   {isSubmitting ? (
                     <><Loader2 size={16} className={styles.contact__spinner} /> {t('contact.sending')}</>
                   ) : (

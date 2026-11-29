@@ -279,6 +279,35 @@
     margin-top: 0.25rem;
   }
 
+  &__consent {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__consent-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+
+    input {
+      flex: 0 0 auto;
+      width: 1rem;
+      height: 1rem;
+      margin-top: 0.2rem;
+      accent-color: var(--color-primary);
+    }
+
+    a {
+      color: var(--color-primary);
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+  }
+
   &__submit {
     display: inline-flex;
     align-items: center;

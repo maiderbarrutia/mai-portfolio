@@ -21,7 +21,7 @@ export default function Hero() {
             <span className={styles.hero__name}>{t('hero.title')}</span>
             <span className={styles.hero__role}>{t('hero.subtitle')}</span>
           </h1>
-          <a href={`/api/cv?lang=${language}`} target="_blank" rel="noopener noreferrer" className={styles['hero__cv-btn']}>
+          <a href={`/api/cv?lang=${language}`} data-umami-event="cv-download" data-umami-event-location="hero" target="_blank" rel="noopener noreferrer" className={styles['hero__cv-btn']}>
             <Download size={16} /> {t('hero.downloadCV')}
           </a>
 
